@@ -28,6 +28,12 @@ const faqSchema = {
         <a class="btn btn-yellow" href={`tel:${company.phoneHref}`}>Sună: {company.phone}</a>
         <a class="btn btn-outline" href="/oferta">Ofertă în 2 minute</a>
       </div>
+      <div class="trust">
+        <span>Din {company.founded}</span>
+        <span>Dispecerat propriu 24/7</span>
+        <span>Echipaje de intervenție proprii</span>
+        <span>Autorizați MAI și I.G.P.R.</span>
+      </div>
     </div>
   </section>
 
@@ -48,7 +54,7 @@ const faqSchema = {
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <h2 class="section-title" style="text-transform:none">Star Systems Security</h2>
-      <div style="background:#fff;border-radius:var(--radius);padding:18px 28px;margin-bottom:28px">
+      <div style="background:#fff;border-radius:var(--radius);padding:18px 28px;margin:0 auto 36px;max-width:960px">
         <img src="/images/pages/home_page_section_1.png" alt="20 ani experiență · Star Systems Security · Partener oficial Crucea Roșie Română" width="2204" height="389" loading="lazy" style="width:100%;max-width:900px;margin:0 auto" />
       </div>
       <div class="grid g4">
@@ -59,7 +65,7 @@ const faqSchema = {
           </div>
         ))}
       </div>
-      <div class="grid g4 center" style="margin-top:36px;padding-top:32px;border-top:1px solid #1D3A63;text-align:center">
+      <div class="grid g4 center" style="margin-top:36px;padding-top:32px;border-top:1px solid var(--line);text-align:center">
         <div class="stat"><b>{new Date().getFullYear() - company.founded} ani</b><span>pe piață, din {company.founded}</span></div>
         <div class="stat"><b>24/7</b><span>dispecerat propriu</span></div>
         <div class="stat"><b>Locul 3</b><span>pe țară în domeniu, în 2020</span></div>
@@ -68,9 +74,9 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="section" style="background:var(--blue)">
+  <section class="section white">
     <div class="wrap">
-      <h2 class="section-title" style="color:var(--yellow)">Oferte standard</h2>
+      <h2 class="section-title">Oferte standard</h2>
       <div class="grid g4">
         <div class="price-card"><small>ALARMĂ INTERIOR</small><h3>Kit complet Paradox SP</h3><div class="price">de la {fmtPrice(minAlarm)} lei</div><small>centrală, tastatură, senzor, sirenă</small></div>
         <div class="price-card"><small>ALARMĂ WIRELESS</small><h3>Kit complet Paradox MG</h3><div class="price">de la {fmtPrice(wireless.price)} lei</div><small>fără cabluri prin pereți</small></div>
@@ -101,7 +107,7 @@ const faqSchema = {
       <h2 class="section-title">Noutăți și activități</h2>
       <div class="grid g4">
         {latest.map((a) => (
-          <a href={`/noutati/${a.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
+          <a class="news-card" href={`/noutati/${a.slug}`}>
             <img src={a.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%" />
             <span style="padding:14px 16px 18px;font-weight:600;font-size:15px;line-height:1.4">{a.title}</span>
           </a>

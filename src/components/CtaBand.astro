@@ -2,7 +2,7 @@
 import { company } from '../data/site.js';
 const { title = 'Vreți o ofertă pentru obiectivul dumneavoastră?', phone = company.phone, phoneHref = company.phoneHref } = Astro.props;
 ---
-<section style="background:var(--blue)">
+<section class="cta-band">
   <div class="wrap" style="padding-top:44px;padding-bottom:44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
     <div>
       <h2 style="font-size:clamp(22px,3vw,30px)">{title}</h2>

@@ -30,7 +30,7 @@ const schema = {
       <h2 class="section-title">Alte activități</h2>
       <div class="grid g3">
         {others.map((o) => (
-          <a href={`/noutati/${o.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none">
+          <a class="news-card" href={`/noutati/${o.slug}`}>
             <img src={o.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%" />
             <div style="padding:14px 16px 18px;font-weight:600">{o.title}</div>
           </a>
