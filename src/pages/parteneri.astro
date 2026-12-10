@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { partners } from '../data/site.js';
+---
+<Base title="Parteneri și clienți" description={`${partners.length} de firme și instituții care au încredințat siguranța lor Star Systems Security: Leroy Merlin, Honda, Brenntag, CNADNR, Muzeul Județean Argeș și alții.`} crumbs={[{ name: 'Parteneri' }]}>
+  <section class="section white">
+    <div class="wrap">
+      <h1 class="section-title">Parteneri care ne încredințează siguranța lor</h1>
+      <p style="text-align:center;color:#4A5565;max-width:720px;margin:0 auto 40px">Firme, instituții publice, școli și spitale din București, Ilfov, Dâmbovița, Argeș și Călărași.</p>
+      <div class="grid g6">
+        {partners.map((p) => (
+          <figure class="logo-tile" style="margin:0" title={p.name}>
+            <img src={p.logo} alt={p.name} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Vreți să vă alăturați partenerilor noștri?" />
+</Base>

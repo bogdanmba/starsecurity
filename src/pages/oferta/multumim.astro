@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { company } from '../../data/site.js';
+---
+<Base title="Mulțumim, cererea a fost trimisă" description="Cererea dumneavoastră a ajuns la Star Systems Security." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:720px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
+      <h1 class="section-title" style="text-transform:none;margin-bottom:0">Mulțumim! Cererea a ajuns la noi.</h1>
+      <p class="lead">Un consultant Star Systems Security vă contactează în cel mai scurt timp. Pentru urgențe, dispeceratul răspunde nonstop.</p>
+      <a class="btn btn-yellow" href={`tel:${company.phoneHref}`}>Sună: {company.phone}</a>
+      <a href="/">Înapoi la pagina principală</a>
+    </div>
+  </section>
+</Base>

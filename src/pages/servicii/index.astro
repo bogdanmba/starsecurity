@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/site.js';
+---
+<Base title="Servicii de pază și securitate" description="Pază și protecție, monitorizare și intervenție rapidă, sisteme de alarmă, supraveghere video, service și consultanță gratuită. Star Systems Security, din 2005." crumbs={[{ name: 'Servicii' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1 class="section-title">Servicii de pază și securitate</h1>
+      <p class="lead center" style="text-align:center;margin-bottom:40px">Un singur furnizor pentru tot lanțul: instalăm sistemul, îl monitorizăm din dispeceratul propriu și intervenim cu echipajele noastre.</p>
+      <div class="grid g3">
+        {services.map((s) => (
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <a class="photo-card" href={`/servicii/${s.slug}`}>
+              <img src={s.image} alt={s.name} width="1000" height="500" loading="lazy" />
+              
+            </a>
+            <p style="color:var(--muted)">{s.short}</p>
+            <a href={`/servicii/${s.slug}`} style="font-weight:700">Detalii →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

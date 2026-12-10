@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq } from '../data/site.js';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title="Întrebări frecvente despre pază, alarme și monitorizare" description="Răspunsuri despre zonele acoperite, intervenția la alarmă, prețuri, conectarea alarmei existente la dispecerat și paza la evenimente." schema={[schema]} crumbs={[{ name: 'Întrebări frecvente' }]}>
+  <section class="section">
+    <div class="wrap" style="max-width:860px;display:flex;flex-direction:column;gap:12px">
+      <h1 class="section-title" style="text-transform:none">Întrebări frecvente</h1>
+      {faq.map((f, i) => <details class="faq" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

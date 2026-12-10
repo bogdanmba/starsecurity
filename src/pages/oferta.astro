@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, services, zones } from '../data/site.js';
+const types = [
+  { id: 'casa', label: 'Casă / apartament', hint: 'alarmă, camere, intervenție' },
+  { id: 'firma', label: 'Firmă / depozit / instituție', hint: 'pază, monitorizare, CCTV' },
+  { id: 'eveniment', label: 'Eveniment', hint: 'nuntă, corporate, sport' },
+];
+---
+<Base title="Cere ofertă" description="Cereți o ofertă pentru pază, sistem de alarmă, supraveghere video sau monitorizare în 3 pași. Răspundem rapid, consultanța este gratuită." crumbs={[{ name: 'Cere ofertă' }]}>
+  <section class="section">
+    <div class="wrap" style="max-width:780px">
+      <h1 class="section-title" style="text-transform:none">Ofertă în 2 minute</h1>
+      <p class="lead" style="text-align:center;margin:0 auto 28px">Completați cei 3 pași și vă contactăm noi. Preferați să vorbiți? <a href={`tel:${company.phoneHref}`}>{company.phone}</a>, nonstop.</p>
+
+      <div class="steps-bar" aria-hidden="true"><div class="on" data-bar="1">1. Obiectiv</div><div data-bar="2">2. Servicii</div><div data-bar="3">3. Contact</div></div>
+
+      <form class="form box" id="oferta" method="post" action="/api/trimite.php" style="margin-top:16px;padding:28px">
+        <input type="hidden" name="tip" value="oferta" />
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <fieldset data-step="1" style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:14px">
+          <legend style="font-size:22px;font-weight:700;margin-bottom:14px">Ce vreți să protejați?</legend>
+          <div class="choice">
+            {types.map((t, i) => (
+              <label><input type="radio" name="obiectiv" value={t.label} checked={i === 0} /><span><strong>{t.label}</strong><br /><small style="color:#4A5565">{t.hint}</small></span></label>
+            ))}
+          </div>
+          <label>Localitatea
+            <select name="zona" id="zona">
+              {zones.map((z) => <option value={z.name}>{z.name} ({z.county})</option>)}
+              <option value="Altă localitate">Altă localitate</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset data-step="2" style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:14px">
+          <legend style="font-size:22px;font-weight:700;margin-bottom:14px">Ce servicii vă interesează?</legend>
+          <div class="choice g2 grid" style="gap:12px">
+            {services.map((s) => (
+              <label><input type="checkbox" name="servicii[]" value={s.name} data-slug={s.slug} /><span>{s.name}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3" style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:14px">
+          <legend style="font-size:22px;font-weight:700;margin-bottom:14px">Cum vă contactăm?</legend>
+          <div class="grid g2" style="gap:14px">
+            <label>Nume (obligatoriu)<input name="nume" required autocomplete="name" /></label>
+            <label>Telefon (obligatoriu)<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9+ .()-]{10,}" /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" /></label>
+            <label>Adresa obiectivului<input name="adresa" autocomplete="street-address" /></label>
+          </div>
+          <label>Detalii (opțional)<textarea name="mesaj" rows="4"></textarea></label>
+          <label class="check"><input type="checkbox" name="gdpr" value="da" required />Sunt de acord ca datele mele să fie folosite pentru a primi oferta, conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.</label>
+        </fieldset>
+
+        <div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px">
+          <button type="button" class="btn btn-outline" id="inapoi" hidden>Înapoi</button>
+          <span></span>
+          <button type="button" class="btn btn-yellow" id="inainte" hidden>Continuă</button>
+          <button type="submit" class="btn btn-yellow" id="trimite">Trimite cererea</button>
+        </div>
+      </form>
+      <p style="margin-top:16px;font-size:14px;color:var(--muted)">Aveți o reclamație sau o sugestie? Folosiți <a href="/contact#mesaj">formularul de pe pagina de contact</a>.</p>
+    </div>
+  </section>
+
+  <script>
+    // Fără JavaScript formularul apare întreg; cu JavaScript îl împărțim în 3 pași.
+    const form = document.getElementById('oferta');
+    const steps = [...form.querySelectorAll('[data-step]')];
+    const bars = [...document.querySelectorAll('[data-bar]')];
+    const back = document.getElementById('inapoi');
+    const next = document.getElementById('inainte');
+    const send = document.getElementById('trimite');
+    let cur = 0;
+    const show = () => {
+      steps.forEach((s, i) => (s.hidden = i !== cur));
+      bars.forEach((b, i) => b.classList.toggle('on', i <= cur));
+      back.hidden = cur === 0;
+      next.hidden = cur === steps.length - 1;
+      send.hidden = cur !== steps.length - 1;
+    };
+    next.addEventListener('click', () => { cur = Math.min(cur + 1, steps.length - 1); show(); form.scrollIntoView({ block: 'start' }); });
+    back.addEventListener('click', () => { cur = Math.max(cur - 1, 0); show(); });
+    // Precompletare din linkuri: /oferta?serviciu=...&zona=...
+    const q = new URLSearchParams(location.search);
+    const svc = q.get('serviciu');
+    if (svc) form.querySelector(`[data-slug="${CSS.escape(svc)}"]`)?.setAttribute('checked', '');
+    const zona = q.get('zona');
+    if (zona) {
+      const opt = [...form.querySelectorAll('#zona option')].find((o) => o.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').startsWith(zona));
+      if (opt) opt.selected = true;
+    }
+    show();
+  </script>
+</Base>

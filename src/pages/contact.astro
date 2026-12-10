@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, zones } from '../data/site.js';
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.street + ', ' + company.address.city)}`;
+---
+<Base title="Contact – dispecerat nonstop 021.224.24.44" description={`Contact Star Systems Security: ${company.address.street}, ${company.address.city}. Dispecerat nonstop ${company.phone}, mobil ${company.mobile}. Puncte de lucru în Ilfov, Dâmbovița, Argeș și Călărași.`} crumbs={[{ name: 'Contact' }]}>
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:start;gap:48px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h1 class="section-title" style="text-align:left;margin-bottom:0;text-transform:none">Contact</h1>
+        <p style="color:var(--muted)">{company.legalName}<br />{company.address.street}, {company.address.city}<br />CUI {company.cui}</p>
+        <a href={`tel:${company.phoneHref}`} style="font-size:26px;font-weight:800;text-decoration:none">{company.phone} NON STOP</a>
+        <a href={`tel:${company.mobileHref}`} style="font-size:18px;font-weight:700;color:#fff;text-decoration:none">Mobil: {company.mobile}</a>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+        <a class="btn btn-outline" href={mapUrl} target="_blank" rel="noopener" style="align-self:flex-start">Deschide sediul în Google Maps</a>
+        <h2 style="color:var(--title);font-size:24px;margin-top:16px">Puncte de lucru</h2>
+        <div class="grid g2" style="gap:12px">
+          {zones.map((z) => (
+            <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;padding:16px">
+              <strong style="color:var(--yellow)">{z.name}</strong>
+              <div>{z.phone}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div id="mesaj">
+        <h2 style="color:var(--title);font-size:28px;margin-bottom:8px">Trimiteți-ne un mesaj</h2>
+        <p style="color:var(--muted);margin-bottom:18px">Pentru oferte folosiți <a href="/oferta">formularul de ofertă</a>. Aici ne puteți scrie sugestii sau reclamații.</p>
+        <form class="form" method="post" action="/api/trimite.php">
+          <input type="hidden" name="tip" value="mesaj" />
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Tipul mesajului
+            <select name="subiect">
+              <option>Reclamație</option>
+              <option>Sugestie</option>
+              <option>Altă întrebare</option>
+            </select>
+          </label>
+          <label>Numele (obligatoriu)<input name="nume" required autocomplete="name" /></label>
+          <label>Telefon (obligatoriu)<input name="telefon" type="tel" required autocomplete="tel" /></label>
+          <label>Adresa de email<input name="email" type="email" autocomplete="email" /></label>
+          <label>Mesaj<textarea name="mesaj" rows="5" required></textarea></label>
+          <label class="check"><input type="checkbox" name="gdpr" value="da" required />Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.</label>
+          <button class="btn btn-yellow" type="submit" style="align-self:flex-start">Trimite</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>

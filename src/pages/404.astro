@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site.js';
+---
+<Base title="Pagina nu a fost găsită" description="Pagina căutată nu există." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:720px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
+      <h1 class="section-title" style="text-transform:none;margin-bottom:0">Pagina nu a fost găsită</h1>
+      <p class="lead">Este posibil ca pagina să fi fost mutată. Încercați de pe pagina principală sau sunați-ne.</p>
+      <div class="actions"><a class="btn btn-yellow" href="/">Pagina principală</a><a class="btn btn-outline" href={`tel:${company.phoneHref}`}>{company.phone}</a></div>
+    </div>
+  </section>
+</Base>

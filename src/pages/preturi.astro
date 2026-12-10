@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { prices, fmtPrice } from '../data/site.js';
+const groups = [
+  { title: 'Sisteme de alarmă', href: '/servicii/sisteme-de-alarma', items: prices.alarme },
+  { title: 'Supraveghere video', href: '/servicii/supraveghere-video', items: prices.cctv },
+];
+---
+<Base title="Prețuri sisteme de alarmă, supraveghere video și monitorizare" description="Prețuri orientative: kituri de alarmă Paradox și Hikvision de la 690 lei, sisteme de supraveghere video de la 2.490 lei (fără TVA). Monitorizare și intervenție 24/7." crumbs={[{ name: 'Prețuri' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1 class="section-title">Prețuri</h1>
+      <p class="lead" style="text-align:center;margin:0 auto 40px">Prețurile de mai jos sunt pentru kiturile standard, fără TVA. Oferta finală o primiți după o consultanță gratuită la fața locului.</p>
+      {groups.map((g) => (
+        <div style="margin-bottom:48px">
+          <h2 style="color:var(--title);font-size:28px;margin-bottom:20px"><a href={g.href} style="color:inherit;text-decoration:none">{g.title}</a></h2>
+          <div class="grid g3">
+            {g.items.map((p) => (
+              <div class="price-card">
+                <h3 style="font-size:17px">{p.name}</h3>
+                {p.note && <small>{p.note}</small>}
+                <div class="price">de la {fmtPrice(p.price)} lei</div>
+                <a class="btn btn-yellow" href="/oferta">Cere oferta</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div>
+          <h2 style="color:var(--title);font-size:24px">Monitorizare și intervenție</h2>
+          <p style="color:var(--muted)">Abonament lunar: dispecerat 24/7 și echipaj de intervenție. {prices.monitorizare ? `De la ${prices.monitorizare} lei/lună.` : 'Prețul depinde de obiectiv – cereți o ofertă.'}</p>
+        </div>
+        <a class="btn btn-yellow" href="/oferta?serviciu=monitorizare-si-interventie">Cere oferta</a>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:20px">* prețurile exprimate nu includ TVA</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

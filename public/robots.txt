@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /oferta/multumim
+
+Sitemap: https://starsecurity.ro/sitemap-index.xml

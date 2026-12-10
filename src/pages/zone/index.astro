@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { company, zones } from '../../data/site.js';
+---
+<Base title="Zone acoperite și puncte de lucru" description="Star Systems Security are puncte de lucru în București, Ilfov, Târgoviște (Dâmbovița), Pitești (Argeș) și Călărași, cu dispecerat central nonstop." crumbs={[{ name: 'Zone' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1 class="section-title">Puncte de lucru</h1>
+      <p class="lead" style="text-align:center;margin:0 auto 40px">Toate punctele de lucru sunt coordonate din dispeceratul central din București, care funcționează nonstop: <a href={`tel:${company.phoneHref}`}>{company.phone}</a>.</p>
+      <div class="grid g3">
+        {zones.map((z) => (
+          <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:8px">
+            <h2 style="color:var(--yellow);font-size:24px">{z.name}</h2>
+            <span style="color:var(--muted)">{z.county}</span>
+            <span style="font-weight:700;font-size:18px">{z.phone}</span>
+            <span style="font-size:14px;color:var(--muted)">{z.intro.split('. ')[0]}.</span>
+            <span style="font-weight:700;color:var(--yellow)">Detalii →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

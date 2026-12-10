@@ -1,0 +1,171 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+import { company, nav, services, zones } from '../data/site.js';
+
+const {
+  title,
+  description,
+  image = '/og-image.jpg',
+  schema = [],
+  noindex = false,
+  crumbs = null,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, company.url).href;
+const fullTitle = path === '/' ? title : `${title} | ${company.brand}`;
+const ogImage = new URL(image, company.url).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'SecurityService',
+  '@id': `${company.url}/#firma`,
+  name: company.brand,
+  legalName: company.legalName,
+  url: company.url,
+  logo: `${company.url}/images/logo.png`,
+  image: `${company.url}/og-image.jpg`,
+  telephone: company.phoneHref,
+  foundingDate: String(company.founded),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.street,
+    addressLocality: company.address.city,
+    addressRegion: company.address.region,
+    addressCountry: 'RO',
+  },
+  areaServed: zones.map((z) => z.county),
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  sameAs: [company.facebook],
+};
+
+const breadcrumb = crumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Acasă', href: '/' }, ...crumbs].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    item: c.href ? new URL(c.href, company.url).href : canonical,
+  })),
+};
+
+const ld = [org, breadcrumb, ...schema].filter(Boolean);
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#0E0023" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:site_name" content={company.brand} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="sr-only" href="#continut">Sari la conținut</a>
+  <div class="topbar">
+    <div class="wrap">
+      <a href={company.facebook} aria-label="Pagina de Facebook Star Systems Security" rel="noopener" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1677F1"></circle><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.2 1.2-1.2h1.2V5.8a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.8H9v2.4h2v6z" fill="#fff"></path></svg>
+      </a>
+      <span>NON STOP: <a href={`tel:${company.phoneHref}`}>{company.phone}</a> / <a href={`tel:${company.mobileHref}`}>{company.mobile}</a></span>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label={`${company.brand} – pagina principală`}>
+        <img src="/images/logo-2025.png" alt="Star Systems Security – 20 ani, Certificat Gold Firmă de încredere" width="378" height="91" />
+      </a>
+      <button class="menu-btn" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="meniu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+      <nav class="nav" id="meniu" aria-label="Meniu principal">
+        {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn-yellow" href="/oferta">Cere ofertă</a>
+    </div>
+  </header>
+
+  <main id="continut">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="wrap grid g4" style="padding-top:48px;padding-bottom:40px">
+      <div>
+        <h2>Puncte de lucru</h2>
+        {zones.map((z) => <div><a href={`/zone/${z.slug}`}>{z.name}</a>: <a href={`tel:${z.phoneHref}`}>{z.phone}</a></div>)}
+        <div>Dispecerat: <a href={`tel:${company.phoneHref}`}>{company.phone}</a> NON STOP</div>
+      </div>
+      <div>
+        <h2>Servicii</h2>
+        {services.map((s) => <div><a href={`/servicii/${s.slug}`}>{s.name}</a></div>)}
+      </div>
+      <div>
+        <h2>Firma</h2>
+        <div><a href="/despre-noi">Despre noi</a></div>
+        <div><a href="/parteneri">Parteneri</a></div>
+        <div><a href="/preturi">Prețuri</a></div>
+        <div><a href="/noutati">Activități</a></div>
+        <div><a href="/intrebari-frecvente">Întrebări frecvente</a></div>
+        <div><a href="/contact">Contact</a></div>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <div>{company.legalName}</div>
+        <div>{company.address.street}, {company.address.city}</div>
+        <div>CUI {company.cui}</div>
+        <div><a href={`mailto:${company.email}`}>{company.email}</a></div>
+        <a class="btn btn-yellow" style="margin-top:12px" href="/oferta">Cere ofertă</a>
+      </div>
+    </div>
+    <div class="legal">
+      {`${company.brand} © ${year} · Toate drepturile rezervate · `}
+      <a href="/politica-de-confidentialitate">Politica de confidențialitate</a>{' · '}
+      <a href="/cookies">Cookies</a>{' · '}
+      <a href="https://anpc.ro" rel="noopener" target="_blank">ANPC</a>
+    </div>
+  </footer>
+
+  <div class="callbar">
+    <a class="call" href={`tel:${company.phoneHref}`}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+      Sună acum
+    </a>
+    <a class="wa" href={`https://wa.me/${company.whatsapp}`} rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 19z"></path></svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('meniu');
+    btn?.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

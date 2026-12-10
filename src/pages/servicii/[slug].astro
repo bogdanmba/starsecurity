@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { company, services, zones, prices, fmtPrice } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const list = s.slug === 'sisteme-de-alarma' ? prices.alarme : s.slug === 'supraveghere-video' ? prices.cctv : null;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.name,
+  description: s.description,
+  provider: { '@id': `${company.url}/#firma` },
+  areaServed: zones.map((z) => z.county),
+  ...(list && {
+    offers: list.map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'RON', valueAddedTaxIncluded: false })),
+  }),
+};
+---
+<Base title={s.title} description={s.description} image={s.image} schema={[schema]} crumbs={[{ name: 'Servicii', href: '/servicii' }, { name: s.name }]}>
+  <div class="wrap" style="padding-top:16px">
+    <div class="page-hero">
+      <img src={s.image} alt={s.name} width="1000" height="500" fetchpriority="high" />
+    </div>
+    <h1 class="page-title">{s.name}</h1>
+    <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/servicii">Servicii</a> › {s.name}</nav>
+  </div>
+
+  <div class="wrap layout-side" style="padding-bottom:64px">
+    <div class="prose">
+      <p style="font-size:20px;font-weight:700;color:var(--yellow)">{s.tagline}</p>
+      {s.body.map((p) => <p>{p}</p>)}
+
+      <h2>{s.slug === 'sisteme-de-alarma' ? 'Elementele principale ale sistemului' : 'Ce includem'}</h2>
+      <ul class="checks g2 grid" style="gap:12px">
+        {s.bullets.map((b) => <li>{b}</li>)}
+      </ul>
+
+      {s.specs && (
+        <>
+          <h2>Detalii tehnice</h2>
+          {s.specs.map((sp) => (
+            <details class="faq">
+              <summary>{sp.title}</summary>
+              <ul style="margin:10px 0 0;padding-left:20px;color:var(--muted)">{sp.items.map((i) => <li>{i}</li>)}</ul>
+            </details>
+          ))}
+        </>
+      )}
+
+      {list && (
+        <>
+          <h2>Oferte standard</h2>
+          <div class="grid g2">
+            {list.map((p) => (
+              <div class="price-card">
+                <h3 style="font-size:17px">{p.name}</h3>
+                {p.note && <small>{p.note}</small>}
+                <div class="price">de la {fmtPrice(p.price)} lei</div>
+                <a class="btn btn-yellow" href={`/oferta?serviciu=${s.slug}`}>Cere oferta</a>
+              </div>
+            ))}
+          </div>
+          <p style="color:var(--muted);font-size:14px">* prețurile exprimate nu includ TVA</p>
+        </>
+      )}
+
+      <h2>{s.name} în zona dumneavoastră</h2>
+      <div class="grid g3">
+        {zones.map((z) => (
+          <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff">
+            <strong style="color:var(--yellow)">{z.name}</strong>
+            <div style="font-size:14px;color:var(--muted)">{z.county} · {z.phone}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <aside>
+      <div class="box" style="border:2px solid var(--yellow);display:flex;flex-direction:column;gap:12px">
+        <strong style="font-size:18px">Cereți o ofertă pentru {s.name.toLowerCase()}</strong>
+        <span style="color:var(--muted);font-size:14px">Consultanța la fața locului este gratuită.</span>
+        <a class="btn btn-yellow" href={`/oferta?serviciu=${s.slug}`}>Cere ofertă</a>
+        <a class="btn btn-outline" href={`tel:${company.phoneHref}`}>Sună: {company.phone}</a>
+      </div>
+      <div style="background:#fff;color:#101828;border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;font-size:15px">
+        <strong>Alte servicii</strong>
+        {services.filter((o) => o.slug !== s.slug).map((o) => <a href={`/servicii/${o.slug}`} style="color:var(--blue)">{o.name}</a>)}
+      </div>
+    </aside>
+  </div>
+  <CtaBand />
+</Base>

@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { company, services, zones, homeCards, prices, partners, faq, fmtPrice } from '../data/site.js';
+import { articles } from '../data/news.js';
+
+const featuredPartners = ['leroy-merlin', 'honda', 'brenntag', 'cnadnr', 'qualicaps', 'muzeul-judetean-arges', 'casa-de-asigurari-de-sanatate-arges', 'biblioteca-metropolitana-buc', 'primaria-bascov', 'liceul-tehnologic-astra-pitesti', 'federal-coop-dambovita', 'spitalul-de-boli-cronice-calinesti'].map((s) => partners.find((p) => p.slug === s));
+const latest = articles.slice(0, 4);
+const minAlarm = Math.min(...prices.alarme.map((p) => p.price));
+const wireless = prices.alarme.find((p) => p.name.includes('MG'));
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.slice(0, 4).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Firmă de pază, monitorizare alarme și intervenție rapidă | Star Systems Security"
+  description="Star Systems Security: pază și protecție, sisteme de alarmă, supraveghere video, monitorizare 24/7 și intervenție rapidă în București, Ilfov, Dâmbovița, Argeș și Călărași. Din 2005."
+  schema={[faqSchema]}
+>
+  <img src="/images/sliders/homepage_s1.jpg" alt="Star Systems Security – 20 de ani – Siguranța ta contează!" width="1980" height="541" class="banner" fetchpriority="high" />
+
+  <section class="band">
+    <div class="wrap">
+      <h1>Firmă de pază, monitorizare alarme și intervenție rapidă în București, Ilfov, Dâmbovița, Argeș și Călărași</h1>
+      <div class="actions">
+        <a class="btn btn-yellow" href={`tel:${company.phoneHref}`}>Sună: {company.phone}</a>
+        <a class="btn btn-outline" href="/oferta">Ofertă în 2 minute</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Servicii de pază și securitate</h2>
+      <div class="grid g3">
+        {services.map((s) => (
+          <a class="photo-card" href={`/servicii/${s.slug}`}>
+            <img src={s.image} alt={s.name} width="1000" height="500" loading="lazy" />
+            
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="section-title" style="text-transform:none">Star Systems Security</h2>
+      <div style="background:#fff;border-radius:var(--radius);padding:18px 28px;margin-bottom:28px">
+        <img src="/images/pages/home_page_section_1.png" alt="20 ani experiență · Star Systems Security · Partener oficial Crucea Roșie Română" width="2204" height="389" loading="lazy" style="width:100%;max-width:900px;margin:0 auto" />
+      </div>
+      <div class="grid g4">
+        {homeCards.map((c) => (
+          <div class={`tri ${c.color}`}>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="grid g4 center" style="margin-top:36px;padding-top:32px;border-top:1px solid #1D3A63;text-align:center">
+        <div class="stat"><b>{new Date().getFullYear() - company.founded} ani</b><span>pe piață, din {company.founded}</span></div>
+        <div class="stat"><b>24/7</b><span>dispecerat propriu</span></div>
+        <div class="stat"><b>Locul 3</b><span>pe țară în domeniu, în 2020</span></div>
+        <div class="stat"><b>{zones.length} zone</b><span>cu puncte de lucru</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--blue)">
+    <div class="wrap">
+      <h2 class="section-title" style="color:var(--yellow)">Oferte standard</h2>
+      <div class="grid g4">
+        <div class="price-card"><small>ALARMĂ INTERIOR</small><h3>Kit complet Paradox SP</h3><div class="price">de la {fmtPrice(minAlarm)} lei</div><small>centrală, tastatură, senzor, sirenă</small></div>
+        <div class="price-card"><small>ALARMĂ WIRELESS</small><h3>Kit complet Paradox MG</h3><div class="price">de la {fmtPrice(wireless.price)} lei</div><small>fără cabluri prin pereți</small></div>
+        <div class="price-card"><small>SUPRAVEGHERE VIDEO</small><h3>DVR + 4 camere Hikvision</h3><div class="price">de la {fmtPrice(prices.cctv[0].price)} lei</div><small>acces de pe telefon</small></div>
+        <div class="price-card"><small>MONITORIZARE</small><h3>Dispecerat + intervenție</h3><div class="price">{prices.monitorizare ? `${prices.monitorizare} lei/lună` : 'la cerere'}</div><small>abonament lunar</small></div>
+      </div>
+      <p class="center" style="text-align:center;margin-top:18px;color:var(--muted)">* prețurile nu includ TVA · <a href="/preturi">Vezi toate prețurile</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Puncte de lucru</h2>
+      <div class="grid g5">
+        {zones.map((z) => (
+          <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;text-align:center">
+            <h3 style="color:var(--yellow);font-size:20px">{z.name}</h3>
+            <div style="font-size:14px;color:var(--muted)">{z.county}</div>
+            <div style="font-weight:700;margin-top:6px">{z.phone}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="section-title">Noutăți și activități</h2>
+      <div class="grid g4">
+        {latest.map((a) => (
+          <a href={`/noutati/${a.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
+            <img src={a.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+            <span style="padding:14px 16px 18px;font-weight:600;font-size:15px;line-height:1.4">{a.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <h2 class="section-title">Parteneri care ne încredințează siguranța lor</h2>
+      <div class="grid g6">
+        {featuredPartners.map((p) => <div class="logo-tile"><img src={p.logo} alt={p.name} loading="lazy" /></div>)}
+      </div>
+      <p style="text-align:center;margin-top:24px"><a href="/parteneri" style="color:var(--blue);font-weight:600">Vezi toți cei {partners.length} de parteneri →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:start">
+      <div>
+        <h2 class="section-title" style="text-align:left">Întrebări frecvente</h2>
+        <p class="lead">Nu găsiți răspunsul? Sunați-ne oricând la {company.phone}, dispeceratul răspunde nonstop.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        {faq.slice(0, 4).map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        <a href="/intrebari-frecvente">Toate întrebările →</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

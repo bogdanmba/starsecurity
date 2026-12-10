@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { company, services, zones, partnerBySlug, prices, fmtPrice } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return zones.map((z) => ({ params: { slug: z.slug }, props: { z } }));
+}
+const { z } = Astro.props;
+
+const heroBySlug = {
+  bucuresti: 'monitorizare_si_interventie',
+  ilfov: 'sisteme_de_alarma',
+  targoviste: 'paza_si_protectie',
+  pitesti: 'monitorizare_si_interventie',
+  calarasi: 'supraveghere_video',
+};
+const hero = `/images/services/${heroBySlug[z.slug]}_hero.jpg`;
+const localPartners = z.clients.map((c) => partnerBySlug[c]).filter(Boolean);
+const others = zones.filter((o) => o.slug !== z.slug);
+const minAlarm = Math.min(...prices.alarme.map((p) => p.price));
+
+const faq = [
+  {
+    q: `Aveți echipaje de intervenție ${z.inName}?`,
+    a: z.intervention
+      ? `Da. ${company.brand} are echipaje de intervenție proprii ${z.inName}, formate din câte doi agenți operativi, coordonate din dispeceratul propriu, nonstop.`
+      : `Sunați la ${z.phone} și vă spunem pe loc dacă adresa dumneavoastră este în zona de intervenție. Monitorizarea alarmelor din dispecerat este disponibilă oriunde.`,
+  },
+  { q: `Cât costă un sistem de alarmă ${z.inName}?`, a: `Kiturile complete de alarmă pornesc de la ${fmtPrice(minAlarm)} lei fără TVA. Prețul final îl stabilim după o consultanță gratuită la fața locului.` },
+  { q: `Cum vă contactez ${z.inName}?`, a: `Sunați la ${z.phone} pentru zona ${z.name} sau la dispeceratul central, ${company.phone}, disponibil 24 de ore din 24.` },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SecurityService',
+    '@id': `${company.url}/zone/${z.slug}#punct-de-lucru`,
+    name: `${company.brand} – ${z.name}`,
+    url: `${company.url}/zone/${z.slug}`,
+    image: `${company.url}${hero}`,
+    telephone: z.phoneHref,
+    parentOrganization: { '@id': `${company.url}/#firma` },
+    areaServed: { '@type': 'AdministrativeArea', name: z.county },
+    ...(z.address && { address: { '@type': 'PostalAddress', streetAddress: z.address, addressRegion: z.county, addressCountry: 'RO' } }),
+    openingHours: 'Mo-Su 00:00-23:59',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title={`Firmă de pază, alarme și monitorizare ${z.inName}`}
+  description={`Pază și protecție, sisteme de alarmă, supraveghere video, monitorizare 24/7${z.intervention ? ' și intervenție rapidă' : ''} ${z.inName}. Star Systems Security, din 2005. Telefon ${z.phone}.`}
+  image={hero}
+  schema={schema}
+  crumbs={[{ name: 'Zone', href: '/zone' }, { name: z.name }]}
+>
+  <div class="wrap" style="padding-top:16px">
+    <div class="page-hero">
+      <img src={hero} alt={`${company.brand} ${z.inName}`} width="1000" height="500" fetchpriority="high" />
+    </div>
+    <h1 class="page-title">Firmă de pază {z.inName}</h1>
+    <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/zone">Zone</a> › {z.name}</nav>
+  </div>
+
+  <div class="wrap layout-side" style="padding-bottom:64px">
+    <div class="prose">
+      <p style="font-size:20px;font-weight:700;color:var(--yellow)">Pază, sisteme de alarmă, supraveghere video, monitorizare 24/7{z.intervention ? ' și intervenție rapidă' : ''} {z.inName}.</p>
+      <p>{z.intro}</p>
+      <p>Din {company.founded}, {company.brand} protejează case, firme și instituții. Toate obiectivele sunt monitorizate din dispeceratul nostru propriu, 24 de ore din 24, 7 zile pe săptămână.</p>
+
+      <h2>Servicii {z.inName}</h2>
+      <div class="grid g2">
+        {services.map((s) => (
+          <a class="box" href={`/servicii/${s.slug}`} style="text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:6px">
+            <strong style="color:var(--yellow);font-size:17px">{s.name}</strong>
+            <span style="font-size:14px;color:var(--muted)">{s.short}</span>
+          </a>
+        ))}
+      </div>
+
+      <h2>Intervenție la alarmă {z.inName}</h2>
+      {z.intervention ? (
+        <p>Avem echipaje de intervenție proprii {z.inName}. La primirea semnalului de alarmă în dispecerat, dispecerul trimite echipajul cel mai apropiat, format din doi agenți operativi, și vă anunță. În caz de nevoie alertăm Poliția, Salvarea sau Pompierii.</p>
+      ) : (
+        <p>Sistemele de alarmă din {z.name} pot fi monitorizate din dispeceratul nostru, nonstop. Pentru intervenția cu echipaj, sunați la <a href={`tel:${z.phoneHref}`}>{z.phone}</a> și verificăm împreună acoperirea pentru adresa dumneavoastră.</p>
+      )}
+
+      {z.areas.length > 0 && (
+        <>
+          <h2>Localități în care lucrăm</h2>
+          <p>{z.areas.join(' · ')}</p>
+        </>
+      )}
+
+      {localPartners.length > 0 && (
+        <>
+          <h2>Parteneri {z.inName}</h2>
+          <div class="grid g3">
+            {localPartners.map((p) => <div class="logo-tile"><img src={p.logo} alt={p.name} loading="lazy" /></div>)}
+          </div>
+        </>
+      )}
+
+      <h2>Întrebări frecvente</h2>
+      {faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+
+    <aside>
+      <div class="box" style="border:2px solid var(--yellow);display:flex;flex-direction:column;gap:10px">
+        <strong style="font-size:18px">Punct de lucru {z.name}</strong>
+        {z.address && <span style="color:var(--muted);font-size:14px">{z.address}</span>}
+        <span style="color:var(--muted);font-size:14px">{z.county}</span>
+        <a class="btn btn-yellow" href={`tel:${z.phoneHref}`}>Sună: {z.phone}</a>
+        <a class="btn btn-outline" href={`/oferta?zona=${z.slug}`}>Cere ofertă</a>
+        <span style="font-size:13px;color:var(--muted)">Dispecerat nonstop: <a href={`tel:${company.phoneHref}`}>{company.phone}</a></span>
+      </div>
+      <div style="background:#fff;color:#101828;border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;font-size:15px">
+        <strong>Alte zone</strong>
+        {others.map((o) => <a href={`/zone/${o.slug}`} style="color:var(--blue)">{o.name} – {o.phone}</a>)}
+      </div>
+    </aside>
+  </div>
+  <CtaBand title={`Vreți o ofertă ${z.inName}?`} phone={z.phone} phoneHref={z.phoneHref} />
+</Base>

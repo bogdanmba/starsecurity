@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { company } from '../../data/site.js';
+import { articles } from '../../data/news.js';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const others = articles.filter((o) => o.slug !== a.slug).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: a.title,
+  image: [`${company.url}${a.image}`],
+  datePublished: a.date,
+  publisher: { '@id': `${company.url}/#firma` },
+};
+---
+<Base title={a.seo_title || a.title} description={a.summary} image={a.image} schema={[schema]} crumbs={[{ name: 'Activități', href: '/noutati' }, { name: a.title }]}>
+  <article class="wrap" style="max-width:900px;padding-top:24px;padding-bottom:56px">
+    <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/noutati">Activități</a></nav>
+    <h1 style="color:var(--title);font-size:clamp(24px,3.4vw,38px);margin-bottom:20px">{a.title}</h1>
+    <img src={a.image} alt="" style="border-radius:8px;width:100%;margin-bottom:24px" fetchpriority="high" />
+    <div class="prose" set:html={a.html} />
+  </article>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="section-title">Alte activități</h2>
+      <div class="grid g3">
+        {others.map((o) => (
+          <a href={`/noutati/${o.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none">
+            <img src={o.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+            <div style="padding:14px 16px 18px;font-weight:600">{o.title}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

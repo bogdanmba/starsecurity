@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site.js';
+// TODO: textul trebuie revizuit de firmă (sau de consultantul ei GDPR) înainte de publicare.
+---
+<Base title="Politica de confidențialitate" description="Cum prelucrează Star Systems Security datele personale trimise prin formularele site-ului." crumbs={[{ name: 'Politica de confidențialitate' }]}>
+  <article class="wrap prose" style="max-width:860px;padding-top:40px;padding-bottom:56px">
+    <h1 style="color:var(--title);font-size:34px">Politica de confidențialitate</h1>
+    <p><strong>Operatorul datelor:</strong> {company.legalName}, {company.address.street}, {company.address.city}, CUI {company.cui}. Contact: <a href={`mailto:${company.email}`}>{company.email}</a>, {company.phone}.</p>
+    <h2>Ce date colectăm</h2>
+    <p>Prin formularele de ofertă și de contact colectăm numele, numărul de telefon, adresa de email (opțional), adresa obiectivului (opțional) și mesajul dumneavoastră.</p>
+    <h2>De ce le folosim</h2>
+    <p>Folosim datele doar pentru a vă răspunde la cerere și pentru a vă trimite oferta solicitată (temei legal: demersuri la cererea persoanei vizate înainte de încheierea unui contract, art. 6 alin. (1) lit. b) GDPR).</p>
+    <h2>Cât timp le păstrăm</h2>
+    <p>Păstrăm datele cel mult [12 luni – de confirmat] de la ultima comunicare, dacă nu încheiem un contract. Dacă devenim parteneri, datele se păstrează pe durata contractului și conform obligațiilor legale.</p>
+    <h2>Cui le transmitem</h2>
+    <p>Nu vindem și nu transmitem datele către terți în scop de marketing. Datele pot fi accesate de furnizorul de găzduire și de email, strict pentru funcționarea serviciului.</p>
+    <h2>Drepturile dumneavoastră</h2>
+    <p>Aveți dreptul de acces, rectificare, ștergere, restricționare, opoziție și portabilitate a datelor, precum și dreptul de a depune plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" rel="noopener" target="_blank">dataprotection.ro</a>). Pentru exercitarea drepturilor ne puteți scrie la <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+  </article>
+</Base>
