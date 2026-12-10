@@ -42,3 +42,10 @@ Caută `TODO` în cod. Lipsesc de la firmă:
 - prețul abonamentului de monitorizare și confirmarea prețurilor kiturilor;
 - dacă 0721.224.727 are WhatsApp;
 - revizuirea politicii de confidențialitate.
+
+## Copia de test (GitHub Pages)
+
+La fiecare push pe `main`, workflow-ul `.github/workflows/pages.yml` construiește site-ul cu prefixul `/starsecurity`, îl marchează `noindex` (ca Google să nu-l confunde cu site-ul oficial) și îl publică în ramura `gh-pages`:
+https://bogdanmba.github.io/starsecurity
+
+Pe copia de test formularele nu trimit email (GitHub Pages nu rulează PHP).

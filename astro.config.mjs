@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// BASE_PATH se folosește doar pentru copia de test de pe GitHub Pages (/starsecurity).
 export default defineConfig({
   site: 'https://starsecurity.ro',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [
