@@ -102,7 +102,7 @@ const faqSchema = {
       <div class="grid g4">
         {latest.map((a) => (
           <a href={`/noutati/${a.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
-            <img src={a.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+            <img src={a.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%" />
             <span style="padding:14px 16px 18px;font-weight:600;font-size:15px;line-height:1.4">{a.title}</span>
           </a>
         ))}

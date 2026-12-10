@@ -22,7 +22,7 @@ const schema = {
   <article class="wrap" style="max-width:900px;padding-top:24px;padding-bottom:56px">
     <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/noutati">Activități</a></nav>
     <h1 style="color:var(--title);font-size:clamp(24px,3.4vw,38px);margin-bottom:20px">{a.title}</h1>
-    <img src={a.image} alt="" style="border-radius:8px;width:100%;margin-bottom:24px" fetchpriority="high" />
+    <img class="article-hero" src={a.image} alt={a.title} fetchpriority="high" />
     <div class="prose" set:html={a.html} />
   </article>
   <section class="section" style="padding-top:0">
@@ -31,7 +31,7 @@ const schema = {
       <div class="grid g3">
         {others.map((o) => (
           <a href={`/noutati/${o.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none">
-            <img src={o.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+            <img src={o.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%" />
             <div style="padding:14px 16px 18px;font-weight:600">{o.title}</div>
           </a>
         ))}

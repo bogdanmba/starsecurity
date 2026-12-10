@@ -22,15 +22,15 @@ const schema = {
 ---
 <Base title={s.title} description={s.description} image={s.image} schema={[schema]} crumbs={[{ name: 'Servicii', href: '/servicii' }, { name: s.name }]}>
   <div class="wrap" style="padding-top:16px">
-    <div class="page-hero">
-      <img src={s.image} alt={s.name} width="1000" height="500" fetchpriority="high" />
-    </div>
     <h1 class="page-title">{s.name}</h1>
     <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/servicii">Servicii</a> › {s.name}</nav>
   </div>
 
   <div class="wrap layout-side" style="padding-bottom:64px">
     <div class="prose">
+      <div class="page-hero">
+        <img src={s.image} alt={s.name} width="1000" height="500" fetchpriority="high" />
+      </div>
       <p style="font-size:20px;font-weight:700;color:var(--yellow)">{s.tagline}</p>
       {s.body.map((p) => <p>{p}</p>)}
 

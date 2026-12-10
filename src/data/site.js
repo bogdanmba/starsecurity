@@ -23,6 +23,17 @@ export const company = {
   youtube: 'https://www.youtube-nocookie.com/embed/7m5MwIl_k_g',
 };
 
+// Rețele sociale din subsol. `pending: true` = contul nu există încă: adresa e cea propusă,
+// de creat cu exact acest nume (sau înlocuiți cu linkul real). Conturile „pending” nu intră în schema.org.
+export const social = [
+  { id: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/ServiciiSecuritateStarSistems/' },
+  { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/starsystemssecurity/', pending: true },
+  { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@starsystemssecurity', pending: true },
+  { id: 'tiktok', name: 'TikTok', url: 'https://www.tiktok.com/@starsystemssecurity', pending: true },
+  { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/company/star-systems-security/', pending: true },
+  { id: 'whatsapp', name: 'WhatsApp', url: 'https://wa.me/40721224727' },
+];
+
 export const nav = [
   { href: '/', label: 'Acasă' },
   { href: '/servicii', label: 'Servicii' },

@@ -60,15 +60,15 @@ const schema = [
   crumbs={[{ name: 'Zone', href: '/zone' }, { name: z.name }]}
 >
   <div class="wrap" style="padding-top:16px">
-    <div class="page-hero">
-      <img src={hero} alt={`${company.brand} ${z.inName}`} width="1000" height="500" fetchpriority="high" />
-    </div>
     <h1 class="page-title">Firmă de pază {z.inName}</h1>
     <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/zone">Zone</a> › {z.name}</nav>
   </div>
 
   <div class="wrap layout-side" style="padding-bottom:64px">
     <div class="prose">
+      <div class="page-hero">
+        <img src={hero} alt={`${company.brand} ${z.inName}`} width="1000" height="500" fetchpriority="high" />
+      </div>
       <p style="font-size:20px;font-weight:700;color:var(--yellow)">Pază, sisteme de alarmă, supraveghere video, monitorizare 24/7{z.intervention ? ' și intervenție rapidă' : ''} {z.inName}.</p>
       <p>{z.intro}</p>
       <p>Din {company.founded}, {company.brand} protejează case, firme și instituții. Toate obiectivele sunt monitorizate din dispeceratul nostru propriu, 24 de ore din 24, 7 zile pe săptămână.</p>

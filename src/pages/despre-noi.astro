@@ -36,8 +36,8 @@ const years = new Date().getFullYear() - company.founded;
       <div style="max-width:900px;margin:0 auto">
         <iframe src={`${company.youtube}?rel=0`} title="Prezentare video Star Systems Security" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px"></iframe>
       </div>
-      <div class="grid g4" style="margin-top:36px">
-        {[1, 2, 3, 4].map((n) => <a href={`/images/pages/about_flyer_${n}.jpg`} target="_blank"><img src={`/images/pages/about_flyer_${n}.jpg`} alt={`Pliant Star Systems Security ${n}`} loading="lazy" style="border-radius:8px;aspect-ratio:3/4;object-fit:cover;width:100%" /></a>)}
+      <div class="grid g4" style="margin-top:36px;align-items:start">
+        {[1, 2, 3, 4].map((n) => <a href={`/images/pages/about_flyer_${n}.jpg`} target="_blank"><img src={`/images/pages/about_flyer_${n}.jpg`} alt={`Pliant Star Systems Security ${n}`} loading="lazy" width="1600" style="border-radius:8px;width:100%;height:auto" /></a>)}
       </div>
     </div>
   </section>

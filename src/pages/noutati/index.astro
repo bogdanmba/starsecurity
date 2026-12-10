@@ -9,7 +9,7 @@ import { articles } from '../../data/news.js';
       <div class="grid g3">
         {articles.map((a) => (
           <a href={`/noutati/${a.slug}`} style="background:#fff;color:#101828;border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
-            <img src={a.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+            <img src={a.image} alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%" />
             <div style="padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px">
               <strong style="font-size:17px;line-height:1.35">{a.title}</strong>
               <span style="font-size:14px;color:#4A5565">{a.summary}</span>
