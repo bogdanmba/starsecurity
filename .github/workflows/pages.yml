@@ -1,4 +1,4 @@
-name: Copie de test pe GitHub Pages
+name: Publicare pe GitHub Pages
 
 on:
   push:
