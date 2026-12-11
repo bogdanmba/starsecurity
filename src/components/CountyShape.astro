@@ -1,0 +1,11 @@
+---
+// Conturul județului, discret, în colțul cardurilor de zonă.
+import { countyShapes } from '../data/counties.js';
+const { slug, class: cls = 'county' } = Astro.props;
+const d = countyShapes[slug];
+---
+{d && (
+  <svg class={cls} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <path d={d} fill-rule="evenodd" />
+  </svg>
+)}

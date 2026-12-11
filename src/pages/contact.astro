@@ -1,4 +1,6 @@
 ---
+import CountyShape from '../components/CountyShape.astro';
+import MapEmbed from '../components/MapEmbed.astro';
 import Base from '../layouts/Base.astro';
 import { company, zones } from '../data/site.js';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.street + ', ' + company.address.city)}`;
@@ -16,7 +18,8 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
         <h2 style="color:var(--title);font-size:24px;margin-top:16px">Puncte de lucru</h2>
         <div class="grid g2" style="gap:12px">
           {zones.map((z) => (
-            <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;padding:16px">
+            <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;padding:16px">
+              <CountyShape slug={z.slug} />
               <strong style="color:var(--yellow)">{z.name}</strong>
               <div>{z.phone}</div>
             </a>
@@ -45,6 +48,10 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
           <button class="btn btn-yellow" type="submit" style="align-self:flex-start">Trimite</button>
         </form>
       </div>
+    </div>
+    <div class="wrap" style="margin-top:56px">
+      <h2 style="font-size:24px;margin-bottom:16px">Sediul central și dispeceratul</h2>
+      <MapEmbed query={`${company.address.street}, ${company.address.city}`} title={`Hartă sediu ${company.brand}`} zoom={16} />
     </div>
   </section>
 </Base>

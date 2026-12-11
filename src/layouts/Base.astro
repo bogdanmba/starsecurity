@@ -167,6 +167,14 @@ const icons = {
     </a>
   </div>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Imagine mărită">
+    <span class="lb-count" aria-live="polite"></span>
+    <button class="lb-close" type="button" aria-label="Închide">×</button>
+    <button class="lb-prev" type="button" aria-label="Imaginea anterioară">‹</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button class="lb-next" type="button" aria-label="Imaginea următoare">›</button>
+  </dialog>
+
   <script>
     const btn = document.querySelector('.menu-btn');
     const menu = document.getElementById('meniu');
@@ -174,6 +182,47 @@ const icons = {
       const open = menu.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
     });
+    // Imagini în modal: linkuri către fișiere imagine (galerii, pliante) și pozele mari din pagini.
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('figcaption');
+    const lbCount = lb.querySelector('.lb-count');
+    const isImg = (href) => /\.(jpe?g|png|webp|gif)(\?|$)/i.test(href || '');
+    const items = [];
+    document.querySelectorAll('a[href]').forEach((a) => {
+      if (isImg(a.getAttribute('href'))) items.push({ el: a, src: a.href, alt: a.querySelector('img')?.alt || '', group: a.closest('.gallery, .grid, .prose, main') });
+    });
+    document.querySelectorAll('.prose img, .article-hero, .page-hero img').forEach((img) => {
+      if (img.closest('a')) return;
+      items.push({ el: img, src: img.currentSrc || img.src, alt: img.alt, group: img });
+    });
+    let list = [], idx = 0;
+    const show = () => {
+      const it = list[idx];
+      lbImg.src = it.src; lbImg.alt = it.alt; lbCap.textContent = it.alt;
+      lbCount.textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+      lb.querySelectorAll('.lb-prev, .lb-next').forEach((b) => (b.hidden = list.length < 2));
+    };
+    const step = (d) => { idx = (idx + d + list.length) % list.length; show(); };
+    items.forEach((it) => {
+      it.el.classList.add('zoomable');
+      it.el.addEventListener('click', (e) => {
+        e.preventDefault();
+        list = items.filter((o) => o.group === it.group);
+        idx = list.indexOf(it);
+        show();
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+    lb.querySelector('.lb-prev').addEventListener('click', () => step(-1));
+    lb.querySelector('.lb-next').addEventListener('click', () => step(1));
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+    lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    let x0 = null;
+    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
+    lb.addEventListener('close', () => { lbImg.removeAttribute('src'); });
   </script>
 </body>
 </html>

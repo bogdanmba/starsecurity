@@ -1,4 +1,5 @@
 ---
+import CountyShape from '../components/CountyShape.astro';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { company, services, zones, homeCards, prices, partners, faq, fmtPrice } from '../data/site.js';
@@ -92,7 +93,8 @@ const faqSchema = {
       <h2 class="section-title">Puncte de lucru</h2>
       <div class="grid g5">
         {zones.map((z) => (
-          <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;text-align:center">
+          <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff">
+            <CountyShape slug={z.slug} />
             <h3 style="color:var(--yellow);font-size:20px">{z.name}</h3>
             <div style="font-size:14px;color:var(--muted)">{z.county}</div>
             <div style="font-weight:700;margin-top:6px">{z.phone}</div>

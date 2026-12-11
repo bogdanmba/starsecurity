@@ -1,4 +1,5 @@
 ---
+import CountyShape from '../../components/CountyShape.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { company, zones } from '../../data/site.js';
@@ -10,11 +11,12 @@ import { company, zones } from '../../data/site.js';
       <p class="lead" style="text-align:center;margin:0 auto 40px">Toate punctele de lucru sunt coordonate din dispeceratul central din București, care funcționează nonstop: <a href={`tel:${company.phoneHref}`}>{company.phone}</a>.</p>
       <div class="grid g3">
         {zones.map((z) => (
-          <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:8px">
+          <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:8px">
+            <CountyShape slug={z.slug} />
             <h2 style="color:var(--yellow);font-size:24px">{z.name}</h2>
             <span style="color:var(--muted)">{z.county}</span>
             <span style="font-weight:700;font-size:18px">{z.phone}</span>
-            <span style="font-size:14px;color:var(--muted)">{z.intro.split('. ')[0]}.</span>
+            <span style="font-size:14px;color:var(--muted)">{z.intro.split('. ')[0].replace(/\.$/, '')}.</span>
             <span style="font-weight:700;color:var(--yellow)">Detalii →</span>
           </a>
         ))}

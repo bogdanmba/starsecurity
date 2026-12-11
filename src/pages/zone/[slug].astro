@@ -1,4 +1,6 @@
 ---
+import CountyShape from '../../components/CountyShape.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { company, services, zones, partnerBySlug, prices, fmtPrice } from '../../data/site.js';
@@ -97,6 +99,9 @@ const schema = [
         </>
       )}
 
+      <h2>Harta {z.address ? 'punctului de lucru' : 'zonei'} {z.name}</h2>
+      <MapEmbed query={z.address || `${z.name}, ${z.county}, România`} title={`Hartă ${company.brand} ${z.inName}`} zoom={z.address ? 15 : 11} />
+
       {localPartners.length > 0 && (
         <>
           <h2>Parteneri {z.inName}</h2>
@@ -111,7 +116,8 @@ const schema = [
     </div>
 
     <aside>
-      <div class="box" style="border:2px solid var(--yellow);display:flex;flex-direction:column;gap:10px">
+      <div class="box zone-card" style="border:2px solid var(--yellow);display:flex;flex-direction:column;gap:10px">
+        <CountyShape slug={z.slug} />
         <strong style="font-size:18px">Punct de lucru {z.name}</strong>
         {z.address && <span style="color:var(--muted);font-size:14px">{z.address}</span>}
         <span style="color:var(--muted);font-size:14px">{z.county}</span>

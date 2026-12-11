@@ -1,4 +1,5 @@
 ---
+import CountyShape from '../../components/CountyShape.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { company, services, zones, prices, fmtPrice } from '../../data/site.js';
@@ -71,7 +72,8 @@ const schema = {
       <h2>{s.name} în zona dumneavoastră</h2>
       <div class="grid g3">
         {zones.map((z) => (
-          <a class="box" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff">
+          <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff">
+            <CountyShape slug={z.slug} />
             <strong style="color:var(--yellow)">{z.name}</strong>
             <div style="font-size:14px;color:var(--muted)">{z.county} · {z.phone}</div>
           </a>

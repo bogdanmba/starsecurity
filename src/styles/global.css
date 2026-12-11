@@ -230,3 +230,35 @@ details.faq p { margin-top: 10px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Carduri de zonă cu conturul județului */
+.zone-card { position: relative; overflow: hidden; isolation: isolate; }
+.zone-card > *:not(.county) { position: relative; }
+.zone-card .county { position: absolute; z-index: -1; right: -8px; bottom: -10px; width: 84px; height: 84px; fill: rgba(242, 183, 5, .04); stroke: rgba(242, 183, 5, .24); stroke-width: .9; stroke-linejoin: round; transition: stroke .3s, fill .3s, transform .4s; pointer-events: none; }
+a.zone-card:hover .county { stroke: rgba(242, 183, 5, .7); fill: rgba(242, 183, 5, .1); transform: rotate(-4deg) scale(1.05); }
+.layout-side .zone-card .county { width: 104px; height: 104px; right: -12px; top: -8px; bottom: auto; }
+.layout-side .zone-card > strong { padding-right: 72px; }
+.grid.g3 > .zone-card .county { width: 120px; height: 120px; }
+.zone-card > h2, .zone-card > h3, .zone-card > strong { padding-right: 40px; }
+
+/* Hartă Google Maps */
+.map-embed { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.map-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border: 0; }
+.map-embed figcaption { padding: 12px 16px; font-size: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .map-embed iframe { aspect-ratio: 4 / 3; } }
+
+/* Imagini care se deschid în modal */
+.zoomable { cursor: zoom-in; }
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; overflow: hidden; }
+.lightbox::backdrop { background: rgba(4, 8, 18, .92); backdrop-filter: blur(4px); }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: min(92vw, 1600px); }
+.lightbox img { max-width: 100%; max-height: 84vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.lightbox figcaption { color: var(--muted); font-size: 14px; text-align: center; min-height: 1em; }
+.lightbox button { position: fixed; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(17, 30, 54, .85); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+.lightbox button:hover { background: var(--gold); color: var(--bg); }
+.lightbox .lb-close { top: 18px; right: 18px; }
+.lightbox .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-count { position: fixed; top: 30px; left: 24px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) { .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 24px; transform: none; } }
