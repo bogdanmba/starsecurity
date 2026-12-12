@@ -270,3 +270,7 @@ a.zone-card:hover .county { stroke: rgba(242, 183, 5, .7); fill: rgba(242, 183, 
 .zone-card:has(.stretched:hover) { border-color: rgba(242, 183, 5, .5); transform: translateY(-3px); }
 .zone-card:has(.stretched:hover) .county { stroke: rgba(242, 183, 5, .7); fill: rgba(242, 183, 5, .1); transform: rotate(-4deg) scale(1.05); }
 .zone-card > :has(> .stretched) { position: static; }
+/* Butonul din subsol arată identic cu cel din antet */
+.footer .btn-yellow, .footer .btn-yellow:hover { color: #0A1428; line-height: 1.2; }
+.footer .btn-yellow:hover { background: #FFC933; }
+.btn { line-height: 1.2; }
