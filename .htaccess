@@ -1,0 +1,62 @@
+# Star Systems Security – configurare Apache pentru site-ul static (build Astro, format "file")
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. HTTPS și fără www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://starsecurity.ro%{REQUEST_URI} [L,R=301]
+
+# 2. Adresele vechi indexate cu /public/ (Laravel)
+RewriteRule ^public/?(.*)$ /$1 [L,R=301]
+
+# 3. Fără slash la final (în afară de pagina principală)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# 4. Adresele site-ului vechi -> adresele noi
+RewriteRule ^servicii-de-paza-protectie/?$ /servicii [L,R=301]
+RewriteRule ^despre-starsecurity-paza-protectie/?$ /despre-noi [L,R=301]
+RewriteRule ^contact-paza-protectie/?$ /contact [L,R=301]
+RewriteRule ^activitati-noutati/?$ /noutati [L,R=301]
+RewriteRule ^activitati-noutati/(.+)$ /noutati/$1 [L,R=301]
+RewriteRule ^servicii/servicii-paza-si-protectie/?$ /servicii/paza-si-protectie [L,R=301]
+RewriteRule ^servicii/monitorizare-si-interventie-rapida/?$ /servicii/monitorizare-si-interventie [L,R=301]
+RewriteRule ^servicii/supraveghere-video-cctv/?$ /servicii/supraveghere-video [L,R=301]
+RewriteRule ^servicii/service-si-intretinere-sisteme/?$ /servicii/service-si-mentenanta [L,R=301]
+RewriteRule ^(login|register|dashboard|user/.*)$ / [L,R=301]
+
+# 5. /zone/bucuresti -> zone/bucuresti.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Fișierele cu cererile trimise nu sunt publice
+<IfModule mod_alias.c>
+RedirectMatch 403 ^/api/cereri/
+</IfModule>
+
+# Cache pentru imagini, fonturi, CSS și JS
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/html "access plus 10 minutes"
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
