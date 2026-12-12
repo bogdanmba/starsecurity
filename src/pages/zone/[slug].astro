@@ -1,4 +1,5 @@
 ---
+import { linkPhones } from '../../data/phones.js';
 import CountyShape from '../../components/CountyShape.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import Base from '../../layouts/Base.astro';
@@ -112,7 +113,7 @@ const schema = [
       )}
 
       <h2>Întrebări frecvente</h2>
-      {faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {faq.map((f) => <details class="faq"><summary>{f.q}</summary><p set:html={linkPhones(f.a)} /></details>)}
     </div>
 
     <aside>
@@ -127,7 +128,7 @@ const schema = [
       </div>
       <div style="background:#fff;color:#101828;border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;font-size:15px">
         <strong>Alte zone</strong>
-        {others.map((o) => <a href={`/zone/${o.slug}`} style="color:var(--blue)">{o.name} – {o.phone}</a>)}
+        {others.map((o) => <span><a href={`/zone/${o.slug}`}>{o.name}</a> – <a href={`tel:${o.phoneHref}`}>{o.phone}</a></span>)}
       </div>
     </aside>
   </div>

@@ -93,12 +93,12 @@ const faqSchema = {
       <h2 class="section-title">Puncte de lucru</h2>
       <div class="grid g5">
         {zones.map((z) => (
-          <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff">
+          <div class="box zone-card">
             <CountyShape slug={z.slug} />
-            <h3 style="color:var(--yellow);font-size:20px">{z.name}</h3>
+            <h3 style="font-size:20px"><a class="stretched" href={`/zone/${z.slug}`} style="color:var(--yellow);text-decoration:none">{z.name}</a></h3>
             <div style="font-size:14px;color:var(--muted)">{z.county}</div>
-            <div style="font-weight:700;margin-top:6px">{z.phone}</div>
-          </a>
+            <a class="tel" href={`tel:${z.phoneHref}`} style="font-weight:700;margin-top:6px;display:inline-block">{z.phone}</a>
+          </div>
         ))}
       </div>
     </div>
@@ -132,7 +132,7 @@ const faqSchema = {
     <div class="wrap grid g2" style="align-items:start">
       <div>
         <h2 class="section-title" style="text-align:left">Întrebări frecvente</h2>
-        <p class="lead">Nu găsiți răspunsul? Sunați-ne oricând la {company.phone}, dispeceratul răspunde nonstop.</p>
+        <p class="lead">Nu găsiți răspunsul? Sunați-ne oricând la <a href={`tel:${company.phoneHref}`}>{company.phone}</a>, dispeceratul răspunde nonstop.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         {faq.slice(0, 4).map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}

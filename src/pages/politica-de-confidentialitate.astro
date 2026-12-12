@@ -6,7 +6,7 @@ import { company } from '../data/site.js';
 <Base title="Politica de confidențialitate" description="Cum prelucrează Star Systems Security datele personale trimise prin formularele site-ului." crumbs={[{ name: 'Politica de confidențialitate' }]}>
   <article class="wrap prose" style="max-width:860px;padding-top:40px;padding-bottom:56px">
     <h1 style="color:var(--title);font-size:34px">Politica de confidențialitate</h1>
-    <p><strong>Operatorul datelor:</strong> {company.legalName}, {company.address.street}, {company.address.city}, CUI {company.cui}. Contact: <a href={`mailto:${company.email}`}>{company.email}</a>, {company.phone}.</p>
+    <p><strong>Operatorul datelor:</strong> {company.legalName}, {company.address.street}, {company.address.city}, CUI {company.cui}. Contact: <a href={`mailto:${company.email}`}>{company.email}</a>, <a href={`tel:${company.phoneHref}`}>{company.phone}</a>.</p>
     <h2>Ce date colectăm</h2>
     <p>Prin formularele de ofertă și de contact colectăm numele, numărul de telefon, adresa de email (opțional), adresa obiectivului (opțional) și mesajul dumneavoastră.</p>
     <h2>De ce le folosim</h2>

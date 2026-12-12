@@ -72,11 +72,11 @@ const schema = {
       <h2>{s.name} în zona dumneavoastră</h2>
       <div class="grid g3">
         {zones.map((z) => (
-          <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff">
+          <div class="box zone-card">
             <CountyShape slug={z.slug} />
-            <strong style="color:var(--yellow)">{z.name}</strong>
-            <div style="font-size:14px;color:var(--muted)">{z.county} · {z.phone}</div>
-          </a>
+            <strong><a class="stretched" href={`/zone/${z.slug}`} style="color:var(--yellow);text-decoration:none">{z.name}</a></strong>
+            <div style="font-size:14px;color:var(--muted)">{z.county} · <a class="tel" href={`tel:${z.phoneHref}`}>{z.phone}</a></div>
+          </div>
         ))}
       </div>
     </div>

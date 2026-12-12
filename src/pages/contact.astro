@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { company, zones } from '../data/site.js';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.street + ', ' + company.address.city)}`;
 ---
-<Base title="Contact – dispecerat nonstop 021.224.24.44" description={`Contact Star Systems Security: ${company.address.street}, ${company.address.city}. Dispecerat nonstop ${company.phone}, mobil ${company.mobile}. Puncte de lucru în Ilfov, Dâmbovița, Argeș și Călărași.`} crumbs={[{ name: 'Contact' }]}>
+<Base title="Contact – dispecerat nonstop 021 224 24 44" description={`Contact Star Systems Security: ${company.address.street}, ${company.address.city}. Dispecerat nonstop ${company.phone}, mobil ${company.mobile}. Puncte de lucru în Ilfov, Dâmbovița, Argeș și Călărași.`} crumbs={[{ name: 'Contact' }]}>
   <section class="section">
     <div class="wrap grid g2" style="align-items:start;gap:48px">
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -18,11 +18,11 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
         <h2 style="color:var(--title);font-size:24px;margin-top:16px">Puncte de lucru</h2>
         <div class="grid g2" style="gap:12px">
           {zones.map((z) => (
-            <a class="box zone-card" href={`/zone/${z.slug}`} style="text-decoration:none;color:#fff;padding:16px">
+            <div class="box zone-card" style="padding:16px">
               <CountyShape slug={z.slug} />
-              <strong style="color:var(--yellow)">{z.name}</strong>
-              <div>{z.phone}</div>
-            </a>
+              <strong><a class="stretched" href={`/zone/${z.slug}`} style="color:var(--yellow);text-decoration:none">{z.name}</a></strong>
+              <div><a class="tel" href={`tel:${z.phoneHref}`}>{z.phone}</a></div>
+            </div>
           ))}
         </div>
       </div>

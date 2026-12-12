@@ -13,9 +13,9 @@ export const company = {
     postalCode: '', // TODO: cod poștal
     region: 'București',
   },
-  phone: '021.224.24.44',
+  phone: '021 224 24 44',
   phoneHref: '+40212242444',
-  mobile: '0721.224.727',
+  mobile: '0721 224 727',
   mobileHref: '+40721224727',
   whatsapp: '40721224727', // TODO: confirmați că numărul are WhatsApp
   email: 'office@starsecurity.ro', // TODO: adresa reală de email
@@ -159,7 +159,7 @@ export const zones = [
     name: 'București',
     county: 'Municipiul București',
     inName: 'în București',
-    phone: '0721.224.727',
+    phone: '0721 224 727',
     phoneHref: '+40721224727',
     address: 'Șoseaua Chitilei nr. 385, Sector 1, București',
     intervention: true,
@@ -172,7 +172,7 @@ export const zones = [
     name: 'Ilfov',
     county: 'Județul Ilfov',
     inName: 'în Ilfov',
-    phone: '0720.176.143',
+    phone: '0720 176 143',
     phoneHref: '+40720176143',
     address: '', // TODO: adresa punctului de lucru Ilfov
     intervention: null, // TODO: confirmați acoperirea cu echipaje de intervenție
@@ -185,7 +185,7 @@ export const zones = [
     name: 'Târgoviște',
     county: 'Județul Dâmbovița',
     inName: 'în Târgoviște și Dâmbovița',
-    phone: '0743.010.063',
+    phone: '0743 010 063',
     phoneHref: '+40743010063',
     address: '', // TODO: adresa punctului de lucru Dâmbovița
     intervention: null, // TODO
@@ -198,7 +198,7 @@ export const zones = [
     name: 'Pitești',
     county: 'Județul Argeș',
     inName: 'în Pitești și Argeș',
-    phone: '0742.022.711',
+    phone: '0742 022 711',
     phoneHref: '+40742022711',
     address: '', // TODO: adresa punctului de lucru Argeș
     intervention: true,
@@ -211,7 +211,7 @@ export const zones = [
     name: 'Călărași',
     county: 'Județul Călărași',
     inName: 'în Călărași',
-    phone: '0720.176.142',
+    phone: '0720 176 142',
     phoneHref: '+40720176142',
     address: '', // TODO: adresa punctului de lucru Călărași
     intervention: null, // TODO

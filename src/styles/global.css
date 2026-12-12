@@ -262,3 +262,11 @@ a.zone-card:hover .county { stroke: rgba(242, 183, 5, .7); fill: rgba(242, 183, 
 .lightbox .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
 .lightbox .lb-count { position: fixed; top: 30px; left: 24px; color: var(--muted); font-size: 14px; }
 @media (max-width: 760px) { .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 24px; transform: none; } }
+
+/* Card cu link întins pe toată suprafața; linkurile din interior (telefon) rămân clickabile deasupra */
+.zone-card .stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.zone-card .tel { position: relative; z-index: 2; color: #fff; text-decoration: none; }
+.zone-card .tel:hover { color: var(--gold); text-decoration: underline; }
+.zone-card:has(.stretched:hover) { border-color: rgba(242, 183, 5, .5); transform: translateY(-3px); }
+.zone-card:has(.stretched:hover) .county { stroke: rgba(242, 183, 5, .7); fill: rgba(242, 183, 5, .1); transform: rotate(-4deg) scale(1.05); }
+.zone-card > :has(> .stretched) { position: static; }
