@@ -254,7 +254,7 @@ const partnerUrls = {
   'max-bet': 'https://www.maxbet.ro/', 'get-bet': 'https://www.getsbet.ro/', 'deco-meuble': 'https://decomeuble.ro/',
   ascendi: 'https://ascendi.pt/', 'tabita-tour': 'https://www.tabitatour.ro/', honda: 'https://www.honda.ro/',
   '3r-green': 'https://3rgreen.ro/', cnadnr: 'https://www.cnadnr.ro/', brenntag: 'https://www.brenntag.com/en-ro/',
-  qualicaps: 'https://www.qualicaps.com/', aspa: 'https://aspa.ro/',
+  qualicaps: 'https://www.qualicaps.com/', aspa: 'https://aspa.ro/', 'autostick-design': 'https://autostick.ro/',
 };
 
 export const partners = [
