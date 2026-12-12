@@ -1,0 +1,12 @@
+---
+// Logo de partener; dacă știm site-ul firmei, logo-ul duce acolo (fila nouă).
+const { p, tag = 'div' } = Astro.props;
+const Tag = p.url ? 'a' : tag;
+---
+<Tag
+  class="logo-tile"
+  title={p.url ? `${p.name} – site oficial` : p.name}
+  {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener nofollow' } : {})}
+>
+  <img src={p.logo} alt={p.name} loading="lazy" />
+</Tag>

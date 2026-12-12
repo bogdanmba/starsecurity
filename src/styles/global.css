@@ -274,3 +274,6 @@ a.zone-card:hover .county { stroke: rgba(242, 183, 5, .7); fill: rgba(242, 183, 
 .footer .btn-yellow, .footer .btn-yellow:hover { color: #0A1428; line-height: 1.2; }
 .footer .btn-yellow:hover { background: #FFC933; }
 .btn { line-height: 1.2; }
+a.logo-tile { transition: transform .25s, box-shadow .25s; }
+a.logo-tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--gold); }
+a.logo-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

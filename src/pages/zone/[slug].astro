@@ -1,4 +1,5 @@
 ---
+import PartnerTile from '../../components/PartnerTile.astro';
 import { linkPhones } from '../../data/phones.js';
 import CountyShape from '../../components/CountyShape.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
@@ -107,7 +108,7 @@ const schema = [
         <>
           <h2>Parteneri {z.inName}</h2>
           <div class="grid g3">
-            {localPartners.map((p) => <div class="logo-tile"><img src={p.logo} alt={p.name} loading="lazy" /></div>)}
+            {localPartners.map((p) => <PartnerTile p={p} />)}
           </div>
         </>
       )}

@@ -1,4 +1,5 @@
 ---
+import PartnerTile from '../components/PartnerTile.astro';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { partners } from '../data/site.js';
@@ -10,9 +11,7 @@ import { partners } from '../data/site.js';
       <p style="text-align:center;color:#4A5565;max-width:720px;margin:0 auto 40px">Firme, instituții publice, școli și spitale din București, Ilfov, Dâmbovița, Argeș și Călărași.</p>
       <div class="grid g6">
         {partners.map((p) => (
-          <figure class="logo-tile" style="margin:0" title={p.name}>
-            <img src={p.logo} alt={p.name} loading="lazy" />
-          </figure>
+          <PartnerTile p={p} />
         ))}
       </div>
     </div>

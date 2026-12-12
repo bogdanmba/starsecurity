@@ -238,6 +238,25 @@ export const prices = {
 export const fmtPrice = (n) => n.toLocaleString('ro-RO');
 
 // Parteneri: fișier logo din /images/partners/<slug>.jpg
+
+// Site-urile oficiale ale partenerilor, verificate pe 12.12.2026. Partenerii fără site găsit nu au link.
+const partnerUrls = {
+  cocorico: 'https://cocorico.ro/', 'aaylex-one': 'https://cocorico.ro/', 'rer-rebu-sa': 'https://rebu.ro/',
+  'leroy-merlin': 'https://www.leroymerlin.ro/', angst: 'https://www.angst.ro/', 'agora-plast': 'https://www.produsecasnice.ro/',
+  afir: 'https://www.afir.ro/', 'mercur-retail': 'https://www.mercurretail.ro/',
+  'centrul-de-diagnostic-si-tratament-bratianu': 'https://cdtbratianu.ro/', 'primaria-crevedia': 'https://www.primariacrevedia.ro/',
+  'primaria-petresti': 'https://www.primariapetresti.ro/', 'primaria-bascov': 'https://primariabascov.ro/',
+  'unican-production': 'https://www.unican.ro/', 'spitalul-de-boli-cronice-calinesti': 'https://spitaluldebolicronicecalinesti.ro/',
+  'muzeul-judetean-arges': 'https://muzeul-judetean-arges.ro/', proedus: 'https://www.proedus.ro/',
+  'biblioteca-metropolitana-buc': 'https://www.bibliotecametropolitana.ro/', 'nn-contab': 'https://www.nn.ro/',
+  'niucrom-prod': 'https://www.niucrom.com/', 'sdee-transilvania-sud': 'https://www.distributie-energie.ro/',
+  gevecom: 'https://www.gevekom.com/', 'alian-prosper': 'https://alian.ro/', 'magnum-bet': 'https://magnumbet.ro/',
+  'max-bet': 'https://www.maxbet.ro/', 'get-bet': 'https://www.getsbet.ro/', 'deco-meuble': 'https://decomeuble.ro/',
+  ascendi: 'https://ascendi.pt/', 'tabita-tour': 'https://www.tabitatour.ro/', honda: 'https://www.honda.ro/',
+  '3r-green': 'https://3rgreen.ro/', cnadnr: 'https://www.cnadnr.ro/', brenntag: 'https://www.brenntag.com/en-ro/',
+  qualicaps: 'https://www.qualicaps.com/', aspa: 'https://aspa.ro/',
+};
+
 export const partners = [
   ['cocorico', 'Cocorico'], ['aaylex-one', 'Aaylex One'], ['rer-rebu-sa', 'RER Rebu SA'], ['leroy-merlin', 'Leroy Merlin'],
   ['angst', 'Angst'], ['agora-plast', 'Agora Plast'], ['filip-and-family', 'Filip and Family'], ['afir', 'AFIR'],
@@ -257,7 +276,7 @@ export const partners = [
   ['get-bet', 'Get Bet'], ['heidi', 'Heidi'], ['deco-meuble', 'Deco Meuble'], ['ascendi', 'Ascendi'], ['expert-conection', 'Expert Conection'],
   ['tabita-tour', 'Tabita Tour'], ['honda', 'Honda'], ['ecofix', 'ECOFiX'], ['3r-green', '3R Green'], ['cnadnr', 'CNADNR'],
   ['brenntag', 'Brenntag'], ['qualicaps', 'Qualicaps'], ['aspa', 'ASPA'], ['ronerra-rubber', 'Ronerra Rubber'],
-].map(([slug, name]) => ({ slug, name, logo: `/images/partners/${slug}.jpg` }));
+].map(([slug, name]) => ({ slug, name, logo: `/images/partners/${slug}.jpg`, url: partnerUrls[slug] || null }));
 
 export const partnerBySlug = Object.fromEntries(partners.map((p) => [p.slug, p]));
 
