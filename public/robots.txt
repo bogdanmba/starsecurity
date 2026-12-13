@@ -1,4 +1,25 @@
+# Star Systems Security – starsecurity.ro
+# Motoarele de căutare și asistenții AI pot citi tot site-ul public.
+
 User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /oferta/multumim
+
+# Asistenți și motoare de căutare AI (permise explicit)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+Allow: /
 Disallow: /api/
 Disallow: /oferta/multumim
 

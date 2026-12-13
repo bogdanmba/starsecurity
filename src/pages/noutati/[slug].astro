@@ -14,11 +14,16 @@ const schema = {
   '@type': 'NewsArticle',
   headline: a.title,
   image: [`${company.url}${a.image}`],
+  description: a.summary,
   datePublished: a.date,
+  dateModified: a.date,
+  inLanguage: 'ro-RO',
+  mainEntityOfPage: `${company.url}/noutati/${a.slug}`,
+  author: { '@id': `${company.url}/#firma` },
   publisher: { '@id': `${company.url}/#firma` },
 };
 ---
-<Base title={a.seo_title || a.title} description={a.summary} image={a.image} schema={[schema]} crumbs={[{ name: 'Activități', href: '/noutati' }, { name: a.title }]}>
+<Base title={a.seo_title || a.title} description={a.summary} image={a.image} type="article" published={a.date} schema={[schema]} crumbs={[{ name: 'Activități', href: '/noutati' }, { name: a.title }]}>
   <article class="wrap" style="max-width:900px;padding-top:24px;padding-bottom:56px">
     <nav class="crumbs" aria-label="Navigare"><a href="/">Acasă</a> › <a href="/noutati">Activități</a></nav>
     <h1 style="color:var(--title);font-size:clamp(24px,3.4vw,38px);margin-bottom:20px">{a.title}</h1>

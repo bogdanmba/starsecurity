@@ -91,7 +91,7 @@ export const services = [
     name: 'Sisteme de alarmă',
     short: 'Kituri Paradox și Hikvision, cablate sau wireless, montate și configurate de tehnicienii noștri.',
     image: '/images/services/sisteme_de_alarma_hero.jpg',
-    title: 'Sisteme de alarmă Paradox și Hikvision – montaj și conectare la dispecerat',
+    title: 'Sisteme de alarmă Paradox și Hikvision, montaj și dispecerat',
     description: 'Sisteme de alarmă pentru casă și firmă, kituri Paradox și Hikvision cablate sau wireless, de la 690 lei + TVA. Montaj și conectare la dispecerat 24/7.',
     tagline: 'Alarma bună trece primejdia rea!',
     body: [
@@ -128,7 +128,7 @@ export const services = [
     short: 'Revizii periodice, înlocuire acumulatori și reparații pentru sistemele tehnice de securitate.',
     image: '/images/services/service_si_intretinere_hero.jpg',
     title: 'Service și întreținere sisteme de alarmă și supraveghere video',
-    description: 'Service, revizii periodice și reparații pentru sisteme de alarmă și supraveghere video. Tehnicieni Star Systems Security în București, Ilfov, Dâmbovița, Argeș și Călărași.',
+    description: 'Service, revizii periodice și reparații pentru sisteme de alarmă și supraveghere video, în București, Ilfov, Dâmbovița, Argeș și Călărași.',
     tagline: 'Un sistem de securitate e la fel de bun ca ultima lui revizie.',
     body: [
       'Ne ocupăm de service-ul și întreținerea sistemelor tehnice de securitate: sisteme de alarmă la efracție și incendiu, sisteme de supraveghere video și control acces.',

@@ -9,7 +9,9 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/oferta/multumim') && !page.includes('/404'),
+      filter: (page) => !page.includes('/oferta/multumim') && !page.includes('/404') && !page.endsWith('.txt'),
+      lastmod: new Date(),
+      changefreq: 'monthly',
     }),
   ],
 });

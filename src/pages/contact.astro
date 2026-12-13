@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { company, zones } from '../data/site.js';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.street + ', ' + company.address.city)}`;
 ---
-<Base title="Contact – dispecerat nonstop 021 224 24 44" description={`Contact Star Systems Security: ${company.address.street}, ${company.address.city}. Dispecerat nonstop ${company.phone}, mobil ${company.mobile}. Puncte de lucru în Ilfov, Dâmbovița, Argeș și Călărași.`} crumbs={[{ name: 'Contact' }]}>
+<Base title="Contact – dispecerat nonstop 021 224 24 44" description={`Sediu: ${company.address.street}, ${company.address.city}. Dispecerat nonstop ${company.phone}, mobil ${company.mobile}. Puncte de lucru în Ilfov, Dâmbovița, Argeș, Călărași.`} crumbs={[{ name: 'Contact' }]}>
   <section class="section">
     <div class="wrap grid g2" style="align-items:start;gap:48px">
       <div style="display:flex;flex-direction:column;gap:16px">

@@ -10,12 +10,15 @@ const {
   schema = [],
   noindex = false,
   crumbs = null,
+  type = 'website',
+  published = null,
 } = Astro.props;
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(basePath, '').replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, company.url).href;
-const fullTitle = path === '/' ? title : `${title} | ${company.brand}`;
+// Titlul complet rămâne sub ~65 de caractere: dacă nu încape, numele firmei nu se mai adaugă.
+const fullTitle = path === '/' || title.includes(company.brand) || title.length + company.brand.length + 3 > 65 ? title : `${title} | ${company.brand}`;
 const ogImage = new URL(image, company.url).href;
 
 const org = {
@@ -28,6 +31,22 @@ const org = {
   logo: `${company.url}/images/logo.png`,
   image: `${company.url}/og-image.jpg`,
   telephone: company.phoneHref,
+  email: company.email,
+  slogan: 'Siguranța ta contează!',
+  description: 'Firmă de pază și protecție, sisteme de alarmă, supraveghere video, monitorizare 24/7 și intervenție rapidă, cu dispecerat propriu, în București, Ilfov, Dâmbovița, Argeș și Călărași. Activă din 2005.',
+  vatID: `RO${company.cui}`,
+  taxID: company.cui,
+  knowsAbout: ['pază și protecție', 'agenți de pază', 'sisteme de alarmă', 'supraveghere video CCTV', 'monitorizare alarme', 'intervenție rapidă', 'control acces', 'pază evenimente'],
+  award: 'Locul 6 în Topul Firmelor din București, ediția a XXVIII-a (2021), Camera de Comerț și Industrie a Municipiului București',
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: company.phoneHref, contactType: 'dispecerat', availableLanguage: 'ro', hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' } },
+    { '@type': 'ContactPoint', telephone: company.mobileHref, contactType: 'vânzări', availableLanguage: 'ro' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicii de securitate',
+    itemListElement: services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.name, url: `${company.url}/servicii/${x.slug}` } })),
+  },
   foundingDate: String(company.founded),
   address: {
     '@type': 'PostalAddress',
@@ -57,7 +76,17 @@ const breadcrumb = crumbs && {
   })),
 };
 
-const ld = [org, breadcrumb, ...schema].filter(Boolean);
+const website = path === '/' && {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${company.url}/#site`,
+  name: company.brand,
+  url: company.url,
+  inLanguage: 'ro-RO',
+  publisher: { '@id': `${company.url}/#firma` },
+};
+
+const ld = [org, website, breadcrumb, ...schema].filter(Boolean);
 const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
 const year = new Date().getFullYear();
 const icons = {
@@ -77,18 +106,25 @@ const icons = {
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex" />}
-  <meta name="theme-color" content="#0E0023" />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  <meta name="theme-color" content="#0A1428" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={type} />
+  {published && <meta property="article:published_time" content={published} />}
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:site_name" content={company.brand} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={fullTitle} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  <link rel="alternate" type="text/plain" title="Rezumat pentru asistenți AI" href="/llms.txt" />
   {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
@@ -194,7 +230,7 @@ const icons = {
     });
     document.querySelectorAll('.prose img, .article-hero, .page-hero img').forEach((img) => {
       if (img.closest('a')) return;
-      items.push({ el: img, src: img.currentSrc || img.src, alt: img.alt, group: img });
+      items.push({ el: img, src: img.src, alt: img.alt, group: img });
     });
     let list = [], idx = 0;
     const show = () => {
@@ -223,6 +259,19 @@ const icons = {
     lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
     lb.addEventListener('close', () => { lbImg.removeAttribute('src'); });
+
+    // Clipuri YouTube: playerul se încarcă doar la click (vezi scripts/optimize.mjs)
+    document.querySelectorAll('.yt-facade').forEach((b) => {
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+        f.title = b.getAttribute('aria-label').replace('Pornește clipul: ', '');
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        f.className = 'yt-frame';
+        b.replaceWith(f);
+      });
+    });
   </script>
 </body>
 </html>
